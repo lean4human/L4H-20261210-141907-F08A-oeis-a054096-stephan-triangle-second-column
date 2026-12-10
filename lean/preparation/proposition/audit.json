@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2, the selected triangle entry has column index 2 and the comparison index is 1.",
+      "clause": "index-domains",
+      "conclusion": "Every eligible n selects the valid cell T(n,2) and the eligible sequence argument n − 1.",
+      "definitions": "The triangle uses natural row and column indices, while the comparison sequence is read at indices starting with one.",
+      "dependencies": "The row-sum definition and both recurrence predicates determine all entries used by the final equality.",
+      "hypotheses": "The hypotheses constrain T on 0 ≤ k ≤ n and B on j ≥ 1 through the defining equations.",
+      "nonvacuity": "The equations define the triangular cells and positive-index sequence entries recursively, so these domains admit examples.",
+      "quantifiers": "All arrays T and sequences B are universally quantified as functions on natural indices with integer values.",
+      "scope_and_credit": "The indexing follows the triangle and the two OEIS offsets. The conjecture is attributed to Ralf Stephan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h = 0, the range has one term, which is T(0,0). This gives row sum 1 under the first triangle equation.",
+      "clause": "row-sum",
+      "conclusion": "The expression for rowSum totals the entries of row h with both endpoint columns included.",
+      "definitions": "Finset.range (h + 1) contains the consecutive indices 0 through h, and the sum takes values in ℤ.",
+      "dependencies": "The definition uses the finite-set summation operations and supplies the earlier row sums in the two recurrence clauses.",
+      "hypotheses": "For each selected summand the column index is at most the row index h, as required by the triangular domain.",
+      "nonvacuity": "The finite range is nonempty for every h and the sum is defined for any integer-valued T.",
+      "quantifiers": "For every natural h, the finite sum runs over precisely the natural column indices from zero through h.",
+      "scope_and_credit": "The sum is the r(h) in A054090 NAME and FORMULA. The source question uses it to specify T.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same equation gives T(0,0) = 1 in the row consisting of a single entry.",
+      "clause": "column-zero",
+      "conclusion": "The value T(n,0) is the integer 1 for each row, supplying the start of the column recurrence.",
+      "definitions": "The column with index zero is the initial column of the zero-indexed triangular array.",
+      "dependencies": "The column-zero equation precedes the within-row recurrence and directly matches the constant in A054090.",
+      "hypotheses": "Every natural n satisfies the displayed lower bound, and column zero lies in each row.",
+      "nonvacuity": "Assigning the integer 1 at column zero of each row gives the required starting value in every row.",
+      "quantifiers": "For every natural row index n, the first conjunct sets the entry at column index zero.",
+      "scope_and_credit": "This is a defining equation from A054090 NAME and FORMULA supporting Stephan’s A054096 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance is n = 1, where this equation gives T(1,1) = r(0).",
+      "clause": "column-one",
+      "conclusion": "The second conjunct yields T(n,1) = r(n − 1) on the whole domain stated in the README.",
+      "definitions": "The successor-row entry at column 1 is the sum of the preceding row, evaluated with the frozen rowSum definition.",
+      "dependencies": "This clause uses the finite row sum of a strictly earlier row and supplies column 1 before columns k ≥ 2.",
+      "hypotheses": "Row n has a column 1 exactly when n ≥ 1. The reindexing gives the earlier row m = n − 1.",
+      "nonvacuity": "Every n ≥ 1 has a natural predecessor, and its completed row supplies a well-defined integer value.",
+      "quantifiers": "The Lean variable ranges over all naturals m. The change of variables n = m + 1 covers exactly n ≥ 1.",
+      "scope_and_credit": "The column-one equation comes from A054090 and supplies a hypothesis of Stephan’s A054096 identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 2 the sign is positive before subtraction. At k = n the earlier row is row zero.",
+      "clause": "triangle-recurrence",
+      "conclusion": "The expression fixes T(n,k) from the preceding column of row n and the integer sum of row n − k.",
+      "definitions": "The right-hand side subtracts the integer product of the parity sign (−1)^k and row sum r(n − k).",
+      "dependencies": "The recurrence uses the established entry T(n,k − 1) and the finite sum of the strictly earlier row n − k.",
+      "hypotheses": "These bounds ensure the two subtracted indices are in the natural domain, with k − 1 in the same row.",
+      "nonvacuity": "The admissible range contains k = 2 already at n = 2. The dependencies decrease in row or column order.",
+      "quantifiers": "The Lean clause quantifies over all natural n and k with both bounds 2 ≤ k and k ≤ n.",
+      "scope_and_credit": "A054090 NAME and FORMULA give the same signed recurrence, used here to define the triangle for A054096.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 1 is used when n = 2, and index 2 is used when n = 3. Both indices are initial values.",
+      "clause": "sequence-initial-values",
+      "conclusion": "The conjuncts fix the values at the first two sequence indices to the advertised integers.",
+      "definitions": "The sequence with OEIS offset one has first two terms B(1) = 1 and B(2) = 2.",
+      "dependencies": "The archival comparison of the offsets and term data identifies these values for A006183 in the displayed indexing.",
+      "hypotheses": "The sequence starts at positive indices, and these values are prescribed before applying the recurrence at j ≥ 3.",
+      "nonvacuity": "The distinct initial indices admit those values and supply both predecessors needed for the first recurrence step.",
+      "quantifiers": "Both initial conditions are required conjuncts for every comparison sequence B used by the target.",
+      "scope_and_credit": "These two initial conditions are part of the A006183 definition used to state Stephan’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 3 the second coefficient vanishes, and for j > 3 it is negative in both the formula and Lean.",
+      "clause": "sequence-recurrence",
+      "conclusion": "The two predecessor values determine B(j) with exactly the signed coefficients displayed in the source reading.",
+      "definitions": "Reindexing the A006183 NAME recurrence at j − 1 changes its two coefficients to j and 3 − j.",
+      "dependencies": "This clause depends on the two initial values and the integer casts of the natural index in the coefficients.",
+      "hypotheses": "The bound j ≥ 3 ensures both predecessor indices are positive. The coefficients are computed in ℤ.",
+      "nonvacuity": "The recurrence can be applied successively starting at j = 3 from the two stated initial values.",
+      "quantifiers": "For every natural j with j ≥ 3, the last conjunct imposes a second-order recurrence on B.",
+      "scope_and_credit": "A006183 supplies the recurrence. The alternate generating-function description lies outside the scope of this identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the starting row n = 2 the comparison uses B(1), in agreement with the two OEIS offsets.",
+      "clause": "shifted-identity",
+      "conclusion": "The conclusion is the positive equality T(n,2) = B(n − 1), implementing a shift to the right by one.",
+      "definitions": "The term T(n,2) is the A054096 entry at offset two and B uses the A006183 offset-one indexing.",
+      "dependencies": "The conclusion relies on both definitions. The fixed TrureTuring theorem has the same quantified conclusion under them.",
+      "hypotheses": "The two predicates supply exactly the frozen defining equations, and n ≥ 2 makes both compared entries valid.",
+      "nonvacuity": "The definitions admit recursively specified T and B, and the universal row range includes the starting row.",
+      "quantifiers": "For every T and B satisfying their respective predicates, the equality is asserted for every natural n ≥ 2.",
+      "scope_and_credit": "This is the whole 15 January 2004 comment by Ralf Stephan. Clark Kimberling is credited for the OEIS entry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c025e1b1a2b244cc2eb61ae412db6645a05c6b9af84004fa7d4547c422610e0",
+  "repository": "lean4human/L4H-20261210-141907-F08A-oeis-a054096-stephan-triangle-second-column",
+  "reviewer_operation": "site-review-BfEoK9LJaCNL_gdxGu9zAFZ-xBEqGjde9oVWjlPkfdE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README records the inclusive row sum, all three A054090 column equations, both A006183 initial values, its reindexed recurrence, the index domains, and the shift for every n ≥ 2. The eight clauses anchor those obligations to the corresponding Target.lean text. The OEIS NAME, OFFSET, and 15 January 2004 COMMENTS identify the single question and its author. The fixed archive and upstream declaration corroborate the recurrence and full quantified scope.",
+  "source_digest": "dde252d35f432ab136c35f830d529f0031eeb89169a5bc325e4b496994cf599e",
+  "target_id": "proposition"
+}
