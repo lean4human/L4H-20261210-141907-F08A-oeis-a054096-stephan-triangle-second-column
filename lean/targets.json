@@ -24,6 +24,30 @@
           "value": "这条恒等式用一个二阶递推描述由行和生成的三角阵的整列数。"
         }
       },
+      "review": {
+        "boundary_cases": "Row zero has only column zero. The column-one equation starts at row one, and the conjecture starts at row two with B(1). The sequence recurrence starts at j = 3.",
+        "correspondence": {
+          "conclusion": "The target asserts the equality T(n,2) = B(n − 1) for every natural row n ≥ 2, the full positive form of Stephan’s conjecture.",
+          "correspondence": "The shifts follow from OEIS offsets 2 and 1. The successor-row clause, signed triangle recurrence, and integer sequence coefficients express the displayed equations.",
+          "definitions": "A054090 defines T using the inclusive row sum and its three column equations. A006183 supplies the initial values and the recurrence reindexed from one.",
+          "hypotheses": "For natural indices and integer entries the target universally quantifies T and B subject to the triangle equations and the comparison sequence equations.",
+          "reviewer": "site-review-BfEoK9LJaCNL_gdxGu9zAFZ-xBEqGjde9oVWjlPkfdE",
+          "scope": "A054096 asks about column index 2. The other columns, the row-sum identity A054091, and the continued fraction for A006183 are related material.",
+          "source_statement": "The 15 January 2004 comment on OEIS A054096 conjectures that the sequence of cells with column index 2 is A006183 shifted right."
+        },
+        "dependencies": "The frozen Target needs the finite-sum and integer Mathlib imports. The two defining predicates supply all mathematical premises and the fixed TrureTuring declaration is a separate solution citation.",
+        "domains": "Natural indices are used in Lean. The natural triangle cells satisfy 0 ≤ k ≤ n and the sequence is specified at j ≥ 1, with both taking integer values.",
+        "evidence": {
+          "audit_sha256": "805540b482dcbef3a88a0403b7215a8b87d6d6553b96f18dbbb3dfabd868a631",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c025e1b1a2b244cc2eb61ae412db6645a05c6b9af84004fa7d4547c422610e0"
+        },
+        "nonvacuity": "The row equations determine each triangle row in order and from left to right, and the two base values determine the comparison sequence recursively on positive indices. Total functions can extend these values arbitrarily outside the used indices.",
+        "preparer": "site-publication-e1ff0356a6fe4dddb46cc91ee7c5e9f182f2fe73",
+        "reviewer": "site-review-BfEoK9LJaCNL_gdxGu9zAFZ-xBEqGjde9oVWjlPkfdE",
+        "source_sha256": "dde252d35f432ab136c35f830d529f0031eeb89169a5bc325e4b496994cf599e",
+        "target_digest": "af0c19c2346bb3574376e09b7ac11ee4fb524c939713d5e94abecb9c66bbf802"
+      },
       "source": {
         "authors": [
           "Ralf Stephan"
@@ -34,7 +58,7 @@
         "revision": "e1ff0356a6fe4dddb46cc91ee7c5e9f182f2fe73",
         "sha256": "dde252d35f432ab136c35f830d529f0031eeb89169a5bc325e4b496994cf599e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "af0c19c2346bb3574376e09b7ac11ee4fb524c939713d5e94abecb9c66bbf802"
     }
   }
